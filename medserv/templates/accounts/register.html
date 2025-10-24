@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Registro | MedServ{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-header bg-dark text-warning fw-bold">Crear cuenta</div>
+      <div class="card-body">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          {{ form.as_p }}
+          <button class="btn btn-warning text-dark w-100" type="submit">Registrarme</button>
+        </form>
+      </div>
+      <div class="card-footer text-center">
+        <small>¿Ya tienes cuenta? <a class="text-warning" href="{% url 'login' %}">Inicia sesión</a></small>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

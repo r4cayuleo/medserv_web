@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Inicio | MedServ{% endblock %}
+{% block content %}
+<div class="p-4 bg-body rounded shadow-sm">
+  <h1 class="h3 mb-3">Panel principal</h1>
+  <p class="mb-4">Bienvenido, <span class="text-warning fw-semibold">{{ request.user.username }}</span>.</p>
+
+  <div class="row g-3">
+    <div class="col-sm-6 col-lg-4">
+      <div class="card border-warning h-100">
+        <div class="card-body">
+          <h5 class="card-title text-warning">Inventario</h5>
+          <p class="card-text">Gestión de productos (CRUD). En el siguiente paso.</p>
+          <a class="btn btn-dark border-warning" href="{% url 'inventory:list' %}">Entrar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

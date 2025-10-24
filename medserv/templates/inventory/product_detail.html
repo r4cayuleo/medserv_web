@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+{% block title %}{{ product.name }} | MedServ{% endblock %}
+{% block content %}
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card border-warning">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height:320px;object-fit:cover;">
+      {% else %}
+        <img src="{% static 'img/placeholder.png' %}" class="card-img-top" alt="-" style="height:320px;object-fit:cover;opacity:.85;">
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <h1 class="h4 mb-0">{{ product.name }}</h1>
+      <span class="badge bg-warning text-dark">{{ product.get_status_display }}</span>
+    </div>
+    <div class="text-muted mb-3">SKU: <span class="fw-semibold">{{ product.sku }}</span></div>
+
+    <div class="row gy-2">
+      <div class="col-12"><strong>Precio:</strong> ${{ product.price|intcomma }}</div>
+      {% if product.category %}<div class="col-12"><strong>Categoría:</strong> {{ product.category }}</div>{% endif %}
+      {% if product.location %}<div class="col-12"><strong>Ubicación:</strong> {{ product.location }}</div>{% endif %}
+      <div class="col-12">
+        <strong>Stock:</strong>
+        {{ product.quantity }} (mín.: {{ product.min_stock }})
+        {% if product.quantity < product.min_stock %}
+          <span class="ms-2 badge bg-danger">Bajo stock</span>
+        {% endif %}
+      </div>
+      {% if product.created_by %}
+        <div class="col-12"><small class="text-muted">Creado por: {{ product.created_by }}</small></div>
+      {% endif %}
+      <div class="col-12"><small class="text-muted">Actualizado: {{ product.updated_at|date:"d/m/Y H:i" }}</small></div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+      <a class="btn btn-outline-secondary" href="{% url 'inventory:public_list' %}">Volver a productos</a>
+      {% if perms.inventory.change_product %}
+        <a class="btn btn-warning text-dark" href="{% url 'inventory:edit' product.pk %}">Editar</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

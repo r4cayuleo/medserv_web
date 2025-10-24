@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Iniciar sesión | MedServ{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow">
+      <div class="card-header bg-dark text-warning fw-bold">Iniciar sesión</div>
+      <div class="card-body">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          <div class="mb-3">
+            <label class="form-label">Usuario</label>
+            {{ form.username }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            {{ form.password }}
+          </div>
+          <button class="btn btn-warning text-dark w-100" type="submit">Entrar</button>
+        </form>
+      </div>
+      <div class="card-footer text-center">
+        <small>¿No tienes cuenta? <a class="text-warning" href="{% url 'register' %}">Regístrate</a></small>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

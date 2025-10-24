@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Eliminar producto | MedServ{% endblock %}
+{% block content %}
+<div class="card p-4 shadow-sm">
+  <h1 class="h5 mb-3">Eliminar producto</h1>
+  <p>¿Seguro que deseas eliminar <strong>{{ object }}</strong>?</p>
+  <form method="post">{% csrf_token %}
+    <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+    <a class="btn btn-outline-secondary" href="{% url 'inventory:list' %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}
