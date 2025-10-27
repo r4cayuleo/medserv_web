@@ -25,7 +25,7 @@
             {% endif %}
             {% if user.is_authenticated and perms.inventory.view_product %}
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'inventory:list' %}">Inventario</a>
+                    <a class="btn btn-dark border-warning" href="{% url 'inventory:list' %}">Entrar</a>
                 </li>
             {% endif %}
           </ul>
